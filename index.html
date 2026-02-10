@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Beanstalk Fullstack</title>
+</head>
+<body>
+  <h1>Beanstalk Fullstack Deployment</h1>
+  <button onclick="loadData()">Call Backend</button>
+  <p id="result"></p>
+
+  <script>
+    function loadData() {
+      fetch("http://18.210.220.8:5000/api")
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("result").innerText = data.message;
+        })
+        .catch(err => {
+          document.getElementById("result").innerText = "Error calling backend";
+        });
+    }
+  </script>
+</body>
+</html>
+
