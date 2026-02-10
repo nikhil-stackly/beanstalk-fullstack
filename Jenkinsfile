@@ -3,11 +3,7 @@ pipeline {
 
     stages {
 
-        stage('Clone') {
-            steps {
-                git 'https://github.com/nikhil-stackly/beanstalk-fullstack.git'
-            }
-        }
+       
 
         stage('Build Docker Images') {
             steps {
