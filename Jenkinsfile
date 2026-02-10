@@ -1,20 +1,20 @@
 pipeline {
-    agent any
+ agent any
 
-    stages {
+ stages {
 
-        stage('Build Docker Images') {
-            steps {
-                sh 'docker-compose build'
-            }
-        }
+  stage('Build Images') {
+   steps {
+    sh 'docker-compose build'
+   }
+  }
 
-        stage('Run Containers') {
-            steps {
-                sh 'docker-compose up -d'
-            }
-        }
+  stage('Deploy') {
+   steps {
+    sh 'docker-compose down'
+    sh 'docker-compose up -d'
+   }
+  }
 
-    }
+ }
 }
-
